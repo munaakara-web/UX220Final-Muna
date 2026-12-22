@@ -3,36 +3,89 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>The magic 8 ball</title>
+    <title>Magic 8-Ball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&display=swap">
     <style>
+        body {
+            max-width: 40rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            font-family: system-ui, sans-serif;
+        }
+
+        form {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        input,
+        button {
+            font: inherit;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0.75rem;
+        }
+
+        button {
+            justify-self: start;
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+        }
+
         #answer {
+            min-height: 1.5em;
             color: red;
-            font-size: 2em;
             font-family: "Caveat", cursive;
+            font-size: 2em;
         }
     </style>
 </head>
 <body>
-    <h1>The magic 8 ball</h1>
-    <input placeholder="ask me anything" aria-label="Your question"><br>
-    <x-magic></x-magic>
+    <main>
+        <h1>Magic 8-Ball</h1>
+        <x-magic></x-magic>
+    </main>
+
     <script>
         class Magic8Ball extends HTMLElement {
             connectedCallback() {
                 this.innerHTML = `
-                    <button id="question">Ask</button>
-                    <p id="answer"></p>
+                    <form>
+                        <label for="question-input">Ask me anything</label>
+                        <input id="question-input" name="question" required>
+                        <button type="submit">Ask</button>
+                    </form>
+                    <p id="answer" role="status" aria-live="polite"></p>
                 `;
-                this.button = this.querySelector("#question");
-                this.button.addEventListener("click", () => {
-                    const answer = this.querySelector("#answer");
-                    const aAnswers = ["yes", "definitely", "no"];
-                    const nAnswer = Math.floor(Math.random() * aAnswers.length);
-                    answer.innerHTML = aAnswers[nAnswer];
+
+                this.form = this.querySelector("form");
+                this.answer = this.querySelector("#answer");
+
+                this.form.addEventListener("submit", (event) => {
+                    event.preventDefault();
+
+                    const answers = [
+                        "Yes",
+                        "Definitely",
+                        "It is certain",
+                        "No",
+                        "Reply hazy, try again",
+                        "Ask again later",
+                        "Outlook good",
+                        "Very doubtful"
+                    ];
+                    const answerIndex = Math.floor(Math.random() * answers.length);
+
+                    this.answer.textContent = answers[answerIndex];
                 });
             }
         }
+
         customElements.define("x-magic", Magic8Ball);
     </script>
 </body>
