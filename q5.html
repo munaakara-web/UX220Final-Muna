@@ -3,21 +3,35 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Responsive Image</title>
+    <title>Responsive Orientation Image</title>
     <style>
-        img { max-width: 100%; height: auto; }
-        figure { margin: 0; }
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        figcaption {
+            margin-top: 0.5rem;
+        }
     </style>
 </head>
 <body>
     <main>
-        <h1>Responsive Image</h1>
+        <h1>Responsive Orientation Image</h1>
         <figure>
             <picture>
                 <source srcset="readmeimages/400x600.png" media="(orientation: portrait)">
-                <img src="readmeimages/728x200.png" alt="Placeholder image that changes with screen orientation">
+                <img src="readmeimages/728x200.png"
+                     width="728"
+                     height="200"
+                     alt="A placeholder graphic that changes shape in portrait and landscape orientations">
             </picture>
-            <figcaption>responsive placeholder image</figcaption>
+            <figcaption>This image uses a portrait source in portrait orientation and a landscape source otherwise.</figcaption>
         </figure>
     </main>
 </body>
