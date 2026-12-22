@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Post action attribute</title>
+</head>
+<body>
+    <header>
+        <h1>Post action attribute</h1>
+    </header>
+    <main>
+        <h2>http://localhost:3002/send/</h2>
+        <p>This will not work for visitors to a GitHub Pages site. localhost means the visitor's own computer, so the form only works if that computer happens to be running a server on port 3002. GitHub Pages serves static files only and cannot run that server.</p>
+        <h2>https://dry-bayou-18746.herokuapp.com/send/</h2>
+        <p>This can work on GitHub Pages because it posts to a public server over HTTPS. GitHub Pages serves the form and the Heroku app processes it. The Heroku app must be running and accept POST requests at /send/.</p>
+    </main>
+    <footer>
+        <p>&copy; Muna</p>
+    </footer>
+</body>
+</html>
